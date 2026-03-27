@@ -1,0 +1,232 @@
+/* Root container */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid #3a3a3a;
+  width: 260px;
+   background: #111217;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar button {
+  background: transparent;
+  border: 1px solid gray;
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar button:hover {
+  background: #2a2b32;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  overflow-y: auto;
+  gap: 10px;
+}
+
+.chat_item {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  background: transparent;
+  border-left: 3px solid transparent;
+}
+
+.chat_item:hover {
+  border-left: 3px solid #0b93f6;
+  background: #1e1f26;
+  color: white;
+}
+
+.chat_item.active {
+  background: #343541;
+  color: white;
+}
+
+.chat_section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid #3a3a3a;
+  
+}
+
+/* Chat area */
+.chat_container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: var(--bg); /* Background color from root */
+}
+
+/* Message bubbles */
+.message {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  line-height: 1.6;
+  font-size: 16px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  animation: fadeIn 0.2s ease-in;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* User message */
+.user {
+  background: linear-gradient(135deg, #0b93f6, #0066ff);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  box-shadow: 1px -1px 2px rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+}
+
+/* Assistant message */
+.assistant {
+  background: #3a3a3b; /* Slightly darker for better contrast */
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  box-shadow: -1px -1px 2px rgba(0, 0, 0, 0.2); /* Add subtle shadow */
+}
+
+/* Input container */
+.input_container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0;
+  background-color: var(--bg);
+}
+
+.empty {
+  text-align: center;
+  margin-top: 200px;
+  color: var(--subtle);
+}
+
+/* Input field */
+textarea {
+  width: 500px;
+  max-height: 100px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #2a2b32; /* Background color from root */
+  color: #ffffff; /* Text color from root */
+  font-size: 16px;
+}
+
+textarea::placeholder {
+  color: var(--text); /* Placeholder text color from root */
+}
+
+/* Button */
+button {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border: none;
+  background: linear-gradient(135deg, #0f9d58, #0d8c4a);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Button hover */
+button:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+/* Disabled button */
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Scrollbar styling */
+.chat_container::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Markdown styling */
+.message p {
+  margin: 6px 0;
+}
+
+.message h1, .message h2, .message h3 {
+  margin: 10px 0 6px;
+}
+
+.message ul, .message ol {
+  padding-left: 20px;
+}
+
+.message li {
+  margin: 4px 0;
+}
+
+/* Inline code */
+.inline-code {
+  background: #1e1e1e;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+/* Animation */
+.chat_container::-webkit-scrollbar-thumb {
+  background: #4f5162;
+  border-radius: 8px;
+}
+
+.typing span {
+  animation: blink 1.4s infinite;
+  margin-right: 2px;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

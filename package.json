@@ -1,0 +1,14 @@
+{
+  "name": "mychat-app",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && cd frontend && npm install",
+    "backend": "cd backend && uvicorn main:app --reload --port 8000",
+    "frontend": "cd frontend && npm run dev",
+    "dev": "concurrently -k -n BACKEND,FRONTEND -c green,blue \"npm run backend\" \"npm run frontend\"",
+    "start": "npm run setup && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #16171d;
+  background: var(--bg);
+  color: #fff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
