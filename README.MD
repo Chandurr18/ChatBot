@@ -239,7 +239,7 @@ http://localhost:8000/getResponse?prompt=Hello
 
 ## 👨‍💻 Author
 
-Chandra Sekhar Cinthala
+Chandra Sekhar Chinthala
 
 ---
 
